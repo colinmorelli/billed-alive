@@ -203,9 +203,9 @@ export function App() {
             <span className="font-semibold text-[#141413]">
               BILLED ALIVE
             </span>{' '}
-            · Built from public CMS Hospital Price Transparency MRFs, federal
-            CMS Medicare hospital &amp; physician datasets, &amp; iFHP /
-            Peterson-KFF reports · Anonymized by facility type.
+            · Real negotiated &amp; paid rates from public CMS filings &amp;
+            iFHP / Peterson-KFF reports · Zero chargemaster sticker prices ·
+            Anonymized by facility type.
           </div>
           <div>For journalism &amp; education only. Not medical or legal advice.</div>
         </div>

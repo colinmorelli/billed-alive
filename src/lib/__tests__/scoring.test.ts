@@ -391,4 +391,39 @@ describe('verified dataset integrity', () => {
       }
     }
   });
+
+  it('uses only real negotiated, cash, or Medicare paid rates (zero chargemaster or billed charges)', () => {
+    const forbiddenChargemasterPattern =
+      /chargemaster|billed charge|submitted charge|gross charge|sticker price|list price|uninsured list/i;
+
+    for (const round of ALL_GAME_ROUNDS) {
+      for (const p of round.prices) {
+        expect(
+          p.role,
+          `Found disallowed 'sticker' role in ${round.id} (${p.label})`,
+        ).not.toBe('sticker');
+      }
+
+      const fieldsToAudit: Array<[string, string]> = [
+        ['anchorLabel', round.anchorLabel],
+        ['targetLabel', round.targetLabel],
+        ['promptTitle', round.promptTitle],
+        ['promptQuestion', round.promptQuestion],
+        ['revealTitle', round.revealTitle],
+        ['summary', round.summary],
+        ['punchline', round.punchline],
+        ...round.prices.flatMap((p, idx): Array<[string, string]> => [
+          [`prices[${idx}].label`, p.label],
+          ...(p.sublabel ? [[`prices[${idx}].sublabel`, p.sublabel] as [string, string]] : []),
+        ]),
+      ];
+
+      for (const [field, value] of fieldsToAudit) {
+        expect(
+          value,
+          `Found chargemaster/billed-charge wording in ${round.id}.${field}: "${value}"`,
+        ).not.toMatch(forbiddenChargemasterPattern);
+      }
+    }
+  });
 });

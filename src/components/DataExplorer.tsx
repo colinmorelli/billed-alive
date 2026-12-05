@@ -39,10 +39,10 @@ const ANOMALY_BADGE_STYLES: Record<AnomalyTag, string> = {
 };
 
 const ROLE_LABELS: Record<PriceRole, string> = {
-  benchmark: 'Benchmark',
-  cash: 'Self-Pay Cash',
-  insurer: 'Insurer Rate',
-  sticker: 'Sticker / Max',
+  benchmark: 'Medicare / Paid',
+  cash: 'Cash / Self-Pay',
+  insurer: 'Insurer Negotiated',
+  sticker: 'Peak Plan Rate',
   international: 'International',
 };
 
@@ -280,12 +280,12 @@ export function DataExplorer({
           </h2>
 
           <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5C5852] sm:text-base">
-            Every figure below comes from real U.S. hospitals, physician-owned
-            ASCs, and independent practices (anonymized by facility type)—pulled
-            directly from federally mandated CMS Hospital Price Transparency
-            filings, official CMS Medicare provider datasets, or iFHP and
-            Peterson-KFF international benchmarks. Search any facility type,
-            city, procedure, or billing code to audit the source.
+            Real negotiated insurer rates, self-pay cash prices, and actual
+            Medicare paid amounts — zero chargemaster sticker prices. Every
+            figure comes from real U.S. hospitals, physician-owned ASCs, and
+            independent practices (anonymized by facility type) via federally
+            mandated CMS disclosures or iFHP and Peterson-KFF international
+            benchmarks.
           </p>
         </header>
 
@@ -416,13 +416,7 @@ export function DataExplorer({
             Bar Key:
           </span>
           {(
-            [
-              'benchmark',
-              'cash',
-              'international',
-              'insurer',
-              'sticker',
-            ] as PriceRole[]
+            ['benchmark', 'cash', 'insurer', 'international'] as PriceRole[]
           ).map((role) => (
             <span key={role} className="inline-flex items-center gap-1.5">
               <span

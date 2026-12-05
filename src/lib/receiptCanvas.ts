@@ -746,7 +746,7 @@ export function renderReceiptCanvas(
   ctx.font = `600 16px ${FONT_SANS}`;
   ctx.textAlign = 'center';
   ctx.fillText(
-    'Real CMS Hospital, ASC & Physician Price Data · iFHP',
+    'Real negotiated & paid rates · Zero chargemaster sticker prices',
     centerX,
     1210
   );
@@ -754,7 +754,7 @@ export function renderReceiptCanvas(
   ctx.fillStyle = COLORS.muted;
   ctx.font = `400 14px ${FONT_SANS}`;
   ctx.fillText(
-    'Verified federal CMS disclosures (anonymized by facility type) & Peterson-KFF benchmarks',
+    'Verified CMS Hospital, ASC & Physician data (anonymized by facility type) · iFHP',
     centerX,
     1236
   );

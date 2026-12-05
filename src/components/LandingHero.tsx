@@ -27,11 +27,14 @@ export function LandingHero({ totalCasesCount, onStart }: LandingHeroProps) {
           Same procedure. Wildly different bills. Estimate 5 randomized cases
           drawn from{' '}
           <span className="font-medium text-[#141413]">
-            {totalCasesCount} real disclosures across U.S. hospitals, surgery
-            centers, and independent practices
+            {totalCasesCount} real negotiated &amp; paid rates
+          </span>{' '}
+          across U.S. hospitals, surgery centers, and independent
+          practices—anonymized by facility type, with{' '}
+          <span className="font-medium text-[#141413]">
+            zero made-up chargemaster sticker prices
           </span>
-          —anonymized by facility type and pulled straight from public federal
-          CMS filings and international benchmarks.
+          .
         </p>
 
         {/* Clean Hairline-Ruled Inline Ledger (No Nested Boxes) */}
@@ -82,10 +85,10 @@ export function LandingHero({ totalCasesCount, onStart }: LandingHeroProps) {
 
       {/* Quiet Editorial Provenance Footnote */}
       <p className="mt-5 text-center font-mono text-[11px] leading-relaxed text-[#5C5852]">
-        100% real data from federal CMS Hospital Price Transparency MRFs,
-        Medicare Inpatient, Outpatient &amp; Physician Public Use Files, and
-        iFHP / Peterson-KFF benchmarks. Facilities are anonymized by facility
-        type.
+        Real negotiated insurer rates, self-pay cash prices, and actual
+        Medicare paid amounts from federal CMS filings &amp; iFHP /
+        Peterson-KFF benchmarks — zero chargemaster sticker prices. Facilities
+        anonymized by type.
       </p>
     </section>
   );

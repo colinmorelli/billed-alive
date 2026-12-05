@@ -234,10 +234,10 @@ export function ReceiptSummary({
           Your Explanation of Shock
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5C5852] sm:text-base">
-          Every figure below comes from {ALL_GAME_ROUNDS.length} verified CMS
-          disclosures across hospitals, surgery centers, and independent
-          practices (anonymized by facility type) plus international benchmarks.
-          Save your receipt or inspect the dataset below.
+          Real negotiated insurer rates, discounted cash prices, and actual
+          Medicare paid amounts across {ALL_GAME_ROUNDS.length} verified CMS
+          disclosures (anonymized by facility type) — zero chargemaster sticker
+          prices.
         </p>
       </div>
 
@@ -318,57 +318,57 @@ export function ReceiptSummary({
                     <li key={item.roundId} className="py-3.5">
                       {/* Desktop / Tablet Row */}
                       <div className="hidden sm:grid sm:grid-cols-[minmax(0,1fr)_88px_94px_118px] sm:items-start sm:gap-2">
-                        <div className="min-w-0 pr-2">
-                          <div className="flex items-baseline gap-2">
-                            <span className="shrink-0 rounded border border-[#E5E0D5] bg-[#FAF8F4] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#5C5852]">
-                              {String(item.roundNumber).padStart(2, '0')}
-                            </span>
-                            <span
+                        <div className="flex min-w-0 items-start gap-2.5 pr-2">
+                          <span className="mt-0.5 shrink-0 rounded border border-[#E5E0D5] bg-[#FAF8F4] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-[#5C5852]">
+                            {String(item.roundNumber).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p
                               title={item.procedure}
-                              className="truncate text-sm font-semibold text-[#141413]"
+                              className="truncate text-sm font-semibold leading-5 text-[#141413]"
                             >
                               {item.procedure}
-                            </span>
-                          </div>
-                          <p
-                            title={
-                              item.targetLabel
-                                ? `${item.hospital} · ${item.targetLabel}`
-                                : item.hospital
-                            }
-                            className="mt-1 truncate pl-7 text-xs text-[#5C5852]"
-                          >
-                            {item.hospital}
-                            {item.targetLabel ? ` · ${item.targetLabel}` : ''}
-                          </p>
-                          {item.trapPickedCorrectly !== undefined && (
-                            <p className="mt-0.5 pl-7 font-mono text-[10px] text-[#5C5852]">
-                              Cash paradox:{' '}
-                              <span
-                                className={
-                                  item.trapPickedCorrectly
-                                    ? 'font-semibold text-[#1B7F5C]'
-                                    : 'font-semibold text-[#C92A2A]'
-                                }
-                              >
-                                {item.trapPickedCorrectly
-                                  ? 'spotted it'
-                                  : 'caught in trap'}
-                              </span>
                             </p>
-                          )}
+                            <p
+                              title={
+                                item.targetLabel
+                                  ? `${item.hospital} · ${item.targetLabel}`
+                                  : item.hospital
+                              }
+                              className="mt-0.5 truncate text-xs leading-4 text-[#5C5852]"
+                            >
+                              {item.hospital}
+                              {item.targetLabel ? ` · ${item.targetLabel}` : ''}
+                            </p>
+                            {item.trapPickedCorrectly !== undefined && (
+                              <p className="mt-0.5 font-mono text-[10px] text-[#5C5852]">
+                                Cash paradox:{' '}
+                                <span
+                                  className={
+                                    item.trapPickedCorrectly
+                                      ? 'font-semibold text-[#1B7F5C]'
+                                      : 'font-semibold text-[#C92A2A]'
+                                  }
+                                >
+                                  {item.trapPickedCorrectly
+                                    ? 'spotted it'
+                                    : 'caught in trap'}
+                                </span>
+                              </p>
+                            )}
+                          </div>
                         </div>
 
-                        <div className="whitespace-nowrap pt-0.5 text-right font-mono text-xs tabular-nums text-[#5C5852]">
+                        <div className="whitespace-nowrap text-right font-mono text-xs leading-5 tabular-nums text-[#5C5852]">
                           {formatUSD(item.guess)}
                         </div>
 
-                        <div className="whitespace-nowrap pt-0.5 text-right font-mono text-xs font-semibold tabular-nums text-[#141413]">
+                        <div className="whitespace-nowrap text-right font-mono text-xs font-semibold leading-5 tabular-nums text-[#141413]">
                           {formatUSD(item.actual)}
                         </div>
 
-                        <div className="whitespace-nowrap pt-0.5 text-right">
-                          <div className="inline-flex items-center justify-end gap-1.5 font-mono text-xs font-bold tabular-nums">
+                        <div className="whitespace-nowrap text-right">
+                          <div className="inline-flex items-center justify-end gap-1.5 font-mono text-xs font-bold leading-5 tabular-nums">
                             <span style={{ color: accentColor }}>
                               {formatUSD(item.dollarMiss)}
                             </span>
@@ -379,7 +379,7 @@ export function ReceiptSummary({
                               {item.emoji}
                             </span>
                           </div>
-                          <div className="mt-0.5 font-mono text-[10px] tabular-nums text-[#78716C]">
+                          <div className="mt-0.5 font-mono text-[10px] leading-4 tabular-nums text-[#78716C]">
                             {dirText}
                           </div>
                         </div>
@@ -388,33 +388,33 @@ export function ReceiptSummary({
                       {/* Mobile 375px-Optimized Row */}
                       <div className="sm:hidden">
                         <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0 flex-1">
-                            <div className="flex min-w-0 items-center gap-1.5">
-                              <span className="shrink-0 rounded border border-[#E5E0D5] bg-[#FAF8F4] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#5C5852]">
-                                {String(item.roundNumber).padStart(2, '0')}
-                              </span>
-                              <span
+                          <div className="flex min-w-0 flex-1 items-start gap-2">
+                            <span className="mt-0.5 shrink-0 rounded border border-[#E5E0D5] bg-[#FAF8F4] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-[#5C5852]">
+                              {String(item.roundNumber).padStart(2, '0')}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p
                                 title={item.procedure}
-                                className="min-w-0 truncate text-[13px] font-semibold text-[#141413]"
+                                className="truncate text-[13px] font-semibold leading-5 text-[#141413]"
                               >
                                 {item.procedure}
-                              </span>
+                              </p>
+                              <p
+                                title={
+                                  item.targetLabel
+                                    ? `${item.hospital} · ${item.targetLabel}`
+                                    : item.hospital
+                                }
+                                className="mt-0.5 truncate text-[11px] leading-4 text-[#5C5852]"
+                              >
+                                {item.hospital}
+                                {item.targetLabel ? ` · ${item.targetLabel}` : ''}
+                              </p>
                             </div>
-                            <p
-                              title={
-                                item.targetLabel
-                                  ? `${item.hospital} · ${item.targetLabel}`
-                                  : item.hospital
-                              }
-                              className="mt-1 truncate text-[11px] text-[#5C5852]"
-                            >
-                              {item.hospital}
-                              {item.targetLabel ? ` · ${item.targetLabel}` : ''}
-                            </p>
                           </div>
                           <span
                             aria-label={`Accuracy indicator ${item.emoji}`}
-                            className="shrink-0 text-base leading-none"
+                            className="mt-0.5 shrink-0 text-base leading-none"
                           >
                             {item.emoji}
                           </span>
@@ -516,9 +516,10 @@ export function ReceiptSummary({
               />
               <p className="mt-4 text-center text-[11px] leading-relaxed text-[#5C5852]">
                 <strong className="font-semibold text-[#141413]">
-                  Data Provenance:
+                  Real negotiated &amp; paid rates · Zero chargemaster sticker
+                  prices.
                 </strong>{' '}
-                Real CMS Medicare Provider, ASC/OPPS &amp; Hospital Price
+                Sourced from CMS Medicare Paid, ASC/OPPS &amp; Hospital Price
                 Transparency filings (anonymized by facility type, incl.{' '}
                 <em>The New York Times Upshot</em> &amp;{' '}
                 <em>The Wall Street Journal</em> disclosures) and iFHP /

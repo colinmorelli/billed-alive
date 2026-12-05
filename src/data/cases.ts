@@ -296,7 +296,7 @@ export const FLAGSHIP_ROUNDS: GameRound[] = [
     revealTitle: 'The $54,343 Delivery Room Gap',
     anchorLabel: 'Lowest Plan Rate',
     anchorPrice: 6241,
-    targetLabel: 'Top Plan / Out-of-Network',
+    targetLabel: 'Out-of-Network Plan Rate',
     targetPrice: 60584,
     sliderMin: 5000,
     sliderMax: 75000,
@@ -322,10 +322,10 @@ export const FLAGSHIP_ROUNDS: GameRound[] = [
         role: 'insurer',
       },
       {
-        label: 'Top Plan / Out-of-Network',
-        sublabel: 'Highest disclosed rate in building',
+        label: 'Out-of-Network Plan Rate',
+        sublabel: 'Highest disclosed commercial plan rate in building',
         amount: 60584,
-        role: 'sticker',
+        role: 'insurer',
       },
     ],
     punchline:

@@ -1,4 +1,5 @@
 import { GENERATED_ROUNDS } from './generatedCases';
+import { SITE_OF_SERVICE_ROUNDS } from './siteOfServiceCases';
 
 export type CaseCategory = 'imaging' | 'surgery' | 'outpatient' | 'lab' | 'international';
 
@@ -8,6 +9,7 @@ export type AnomalyTag =
   | 'Medicare Markup'
   | 'Same Building'
   | 'Same City'
+  | 'Site of Service'
   | 'Flight Arbitrage';
 
 export type PriceRole = 'benchmark' | 'cash' | 'insurer' | 'sticker' | 'international';
@@ -562,6 +564,10 @@ export const FLAGSHIP_ROUNDS: GameRound[] = [
 
 export const GAME_ROUNDS: GameRound[] = FLAGSHIP_ROUNDS.slice(0, 5);
 
-export const ALL_GAME_ROUNDS: GameRound[] = [...FLAGSHIP_ROUNDS, ...GENERATED_ROUNDS];
+export const ALL_GAME_ROUNDS: GameRound[] = [
+  ...FLAGSHIP_ROUNDS,
+  ...GENERATED_ROUNDS,
+  ...SITE_OF_SERVICE_ROUNDS,
+];
 
 export const ALL_CASES: HealthcareCase[] = [...ALL_GAME_ROUNDS];

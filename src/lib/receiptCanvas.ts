@@ -746,7 +746,7 @@ export function renderReceiptCanvas(
   ctx.font = `600 16px ${FONT_SANS}`;
   ctx.textAlign = 'center';
   ctx.fillText(
-    'Real CMS Hospital Price Transparency & iFHP Data',
+    'Real CMS Hospital, ASC & Physician Price Data · iFHP',
     centerX,
     1210
   );
@@ -754,7 +754,7 @@ export function renderReceiptCanvas(
   ctx.fillStyle = COLORS.muted;
   ctx.font = `400 14px ${FONT_SANS}`;
   ctx.fillText(
-    'Verified CMS disclosures (anonymized by facility type) & Peterson-KFF benchmarks',
+    'Verified federal CMS disclosures (anonymized by facility type) & Peterson-KFF benchmarks',
     centerX,
     1236
   );

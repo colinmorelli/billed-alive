@@ -154,10 +154,33 @@ export function pickGameDeck(
     tryPick(flagshipPrimary, () => true);
   }
 
-  // Prefer non-flagship CMS cases next so every game showcases fresh hospital variety,
-  // while still allowing other flagship cases if needed.
+  // Ensure at least 1 'Site of Service' (ASC / Independent Practice / Imaging vs. HOPD) case when available
+  const siteOfServicePrimary = shuffledPrimary.filter(
+    (r) => r.anomalyTag === 'Site of Service',
+  );
+  if (siteOfServicePrimary.length > 0 && picked.length < targetCount) {
+    const pickedSos =
+      tryPick(
+        siteOfServicePrimary,
+        (r) =>
+          !usedCategories.has(norm(r.neutralCategory)) &&
+          !usedHospitals.has(norm(r.hospital)) &&
+          !usedProcedures.has(norm(r.procedure)),
+      ) ||
+      tryPick(
+        siteOfServicePrimary,
+        (r) => !usedHospitals.has(norm(r.hospital)) && !usedProcedures.has(norm(r.procedure)),
+      ) ||
+      tryPick(siteOfServicePrimary, () => true);
+    void pickedSos;
+  }
+
+  // Prefer general hospital cases next so every game balances hospital, site-of-service, and flagship variety
   const orderedPrimary = [
-    ...shuffledPrimary.filter((r) => !isFlagshipVarietyCase(r)),
+    ...shuffledPrimary.filter(
+      (r) => !isFlagshipVarietyCase(r) && r.anomalyTag !== 'Site of Service',
+    ),
+    ...siteOfServicePrimary,
     ...flagshipPrimary,
   ];
 

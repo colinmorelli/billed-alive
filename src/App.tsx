@@ -113,7 +113,7 @@ export function App() {
               Billed Alive
             </span>
             <span className="hidden border-l border-[#E5E0D5] pl-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5852] md:inline">
-              U.S. Hospital EOB Audit
+              U.S. Healthcare EOB Audit
             </span>
           </button>
 
@@ -204,8 +204,8 @@ export function App() {
               BILLED ALIVE
             </span>{' '}
             · Built from public CMS Hospital Price Transparency MRFs, federal
-            CMS Medicare datasets, &amp; iFHP / Peterson-KFF reports ·
-            Anonymized by facility type.
+            CMS Medicare hospital &amp; physician datasets, &amp; iFHP /
+            Peterson-KFF reports · Anonymized by facility type.
           </div>
           <div>For journalism &amp; education only. Not medical or legal advice.</div>
         </div>

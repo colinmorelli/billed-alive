@@ -19,21 +19,23 @@ type SortOption = 'multiple' | 'gap';
 const PAGE_SIZE = 12;
 
 const ANOMALY_TAGS: AnomalyTag[] = [
-  'Same Insurer',
-  'Cash Beats Insurance',
+  'Site of Service',
+  'Same City',
   'Medicare Markup',
   'Same Building',
-  'Same City',
+  'Same Insurer',
+  'Cash Beats Insurance',
   'Flight Arbitrage',
 ];
 
 const ANOMALY_BADGE_STYLES: Record<AnomalyTag, string> = {
+  'Site of Service': 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]',
   'Same Insurer': 'bg-[#334155]/10 text-[#334155] border-[#334155]/25',
   'Cash Beats Insurance': 'bg-[#1B7F5C]/10 text-[#1B7F5C] border-[#1B7F5C]/25',
   'Medicare Markup': 'bg-[#B45309]/10 text-[#B45309] border-[#B45309]/25',
   'Same Building': 'bg-[#C92A2A]/10 text-[#C92A2A] border-[#C92A2A]/25',
   'Same City': 'bg-[#1E40AF]/10 text-[#1E40AF] border-[#1E40AF]/25',
-  'Flight Arbitrage': 'bg-[#0F766E]/10 text-[#0F766E] border-[#0F766E]/25',
+  'Flight Arbitrage': 'bg-[#6D28D9]/10 text-[#6D28D9] border-[#6D28D9]/25',
 };
 
 const ROLE_LABELS: Record<PriceRole, string> = {
@@ -173,6 +175,7 @@ export function DataExplorer({
   const tagCounts = useMemo(() => {
     const counts: Record<FilterOption, number> = {
       All: searchMatchedCases.length,
+      'Site of Service': 0,
       'Same Insurer': 0,
       'Cash Beats Insurance': 0,
       'Medicare Markup': 0,
@@ -273,16 +276,16 @@ export function DataExplorer({
             id="data-explorer-heading"
             className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#141413] sm:text-4xl"
           >
-            Explore All Real Hospital Disclosures
+            Explore All Real Healthcare Disclosures
           </h2>
 
           <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5C5852] sm:text-base">
-            Every figure below comes from real U.S. hospital &amp; clinic
-            disclosures (anonymized by facility type)—pulled directly from
-            federally mandated CMS Hospital Price Transparency filings, official
-            CMS Medicare provider datasets, or iFHP and Peterson-KFF
-            international benchmarks. Search any facility type, city, procedure,
-            or billing code to audit the source.
+            Every figure below comes from real U.S. hospitals, physician-owned
+            ASCs, and independent practices (anonymized by facility type)—pulled
+            directly from federally mandated CMS Hospital Price Transparency
+            filings, official CMS Medicare provider datasets, or iFHP and
+            Peterson-KFF international benchmarks. Search any facility type,
+            city, procedure, or billing code to audit the source.
           </p>
         </header>
 

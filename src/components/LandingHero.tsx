@@ -27,7 +27,8 @@ export function LandingHero({ totalCasesCount, onStart }: LandingHeroProps) {
           Same procedure. Wildly different bills. Estimate 5 randomized cases
           drawn from{' '}
           <span className="font-medium text-[#141413]">
-            {totalCasesCount} real U.S. health system &amp; clinic disclosures
+            {totalCasesCount} real disclosures across U.S. hospitals, surgery
+            centers, and independent practices
           </span>
           —anonymized by facility type and pulled straight from public federal
           CMS filings and international benchmarks.
@@ -82,8 +83,9 @@ export function LandingHero({ totalCasesCount, onStart }: LandingHeroProps) {
       {/* Quiet Editorial Provenance Footnote */}
       <p className="mt-5 text-center font-mono text-[11px] leading-relaxed text-[#5C5852]">
         100% real data from federal CMS Hospital Price Transparency MRFs,
-        Medicare Inpatient &amp; Outpatient Public Use Files, and iFHP /
-        Peterson-KFF benchmarks. Facilities are anonymized by facility type.
+        Medicare Inpatient, Outpatient &amp; Physician Public Use Files, and
+        iFHP / Peterson-KFF benchmarks. Facilities are anonymized by facility
+        type.
       </p>
     </section>
   );

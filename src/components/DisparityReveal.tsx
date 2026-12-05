@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ExternalLink, Plane, Receipt } from 'lucide-react';
-import type { GameRound, PriceRole } from '../data/cases';
+import type { AnomalyTag, GameRound, PriceRole } from '../data/cases';
 import { formatUSD, type RoundResult } from '../lib/scoring';
 
 export interface DisparityRevealProps {
@@ -10,6 +10,17 @@ export interface DisparityRevealProps {
   isLastRound: boolean;
   onNext: () => void;
 }
+
+const ANOMALY_BADGE_CLASSES: Record<AnomalyTag, string> = {
+  'Same Insurer': 'border-[#334155]/30 bg-[#334155]/[0.07] text-[#334155]',
+  'Cash Beats Insurance':
+    'border-[#1B7F5C]/30 bg-[#1B7F5C]/[0.07] text-[#1B7F5C]',
+  'Medicare Markup': 'border-[#B45309]/30 bg-[#B45309]/[0.07] text-[#B45309]',
+  'Same Building': 'border-[#C92A2A]/30 bg-[#C92A2A]/[0.06] text-[#C92A2A]',
+  'Same City': 'border-[#1E40AF]/25 bg-[#1E40AF]/[0.06] text-[#1E40AF]',
+  'Site of Service': 'border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]',
+  'Flight Arbitrage': 'border-[#1B7F5C]/30 bg-[#1B7F5C]/[0.07] text-[#1B7F5C]',
+};
 
 function getBarColorClass(role: PriceRole, isTarget: boolean): string {
   if (role === 'sticker') return 'bg-[#C92A2A]';
@@ -92,7 +103,9 @@ export function DisparityReveal({
 
       {/* Focal Point #1: Unveiled Anomaly Tag + Reveal Headline */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center border border-[#C92A2A]/30 bg-[#C92A2A]/[0.06] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C92A2A]">
+        <span
+          className={`inline-flex items-center border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] ${ANOMALY_BADGE_CLASSES[round.anomalyTag]}`}
+        >
           {round.anomalyTag}
         </span>
         <span className="font-mono text-xs text-[#5C5852]">

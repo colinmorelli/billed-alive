@@ -171,6 +171,13 @@ describe('pickGameDeck', () => {
     expect(seen.size).toBe(50);
   });
 
+  it('includes at least 1 Site of Service round when unseen Site of Service cases exist', () => {
+    for (let trial = 0; trial < 10; trial++) {
+      const deck = pickGameDeck(ALL_GAME_ROUNDS, 5);
+      expect(deck.some((r) => r.anomalyTag === 'Site of Service')).toBe(true);
+    }
+  });
+
   it('gracefully refills from recentIds when fewer than count unseen rounds remain', () => {
     const almostAllIds = ALL_GAME_ROUNDS.slice(0, ALL_GAME_ROUNDS.length - 2).map((r) => r.id);
     const deck = pickGameDeck(ALL_GAME_ROUNDS, 5, almostAllIds);
@@ -187,11 +194,16 @@ describe('pickGameDeck', () => {
 });
 
 describe('verified dataset integrity', () => {
-  it('contains >= 90 playable real scenarios, 8 flagship rounds, and unique ids/slugs', () => {
+  it('contains >= 145 playable real scenarios, >= 40 Site of Service cases, 8 flagship rounds, and unique ids/slugs', () => {
     expect(GAME_ROUNDS).toHaveLength(5);
     expect(FLAGSHIP_ROUNDS).toHaveLength(8);
-    expect(ALL_GAME_ROUNDS.length).toBeGreaterThanOrEqual(90);
+    expect(ALL_GAME_ROUNDS.length).toBeGreaterThanOrEqual(145);
     expect(ALL_CASES).toHaveLength(ALL_GAME_ROUNDS.length);
+
+    const siteOfServiceCount = ALL_GAME_ROUNDS.filter(
+      (r) => r.anomalyTag === 'Site of Service',
+    ).length;
+    expect(siteOfServiceCount).toBeGreaterThanOrEqual(40);
 
     const ids = new Set(ALL_CASES.map((c) => c.id));
     const slugs = new Set(ALL_CASES.map((c) => c.slug));
@@ -277,8 +289,12 @@ describe('verified dataset integrity', () => {
     expect(fb.usProcedureCost - tripTotal).toBe(18197);
   });
 
-  it('anonymizes all 103 cases so no specific hospital or health-system institution names appear', () => {
+  it('anonymizes all 153 cases so no specific hospital, health-system, or doctor proper names appear', () => {
     const forbiddenInstitutionPatterns: RegExp[] = [
+      /\bDr\.?\s+[A-Z]/,
+      /\bM\.D\.\b/,
+      /\bD\.O\.\b/,
+      /\bNPI\b/,
       /\bAurora\b/i,
       /\bMass\s+General\b/i,
       /\bMassachusetts\s+General\b/i,

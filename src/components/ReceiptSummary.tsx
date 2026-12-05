@@ -7,6 +7,7 @@ import {
   Download,
   RotateCcw,
 } from 'lucide-react';
+import { ALL_GAME_ROUNDS } from '../data/cases';
 import type { FinalReport, RoundResult } from '../lib/scoring';
 import { buildShareText, formatUSD } from '../lib/scoring';
 import {
@@ -233,9 +234,10 @@ export function ReceiptSummary({
           Your Explanation of Shock
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5C5852] sm:text-base">
-          Every figure below comes from real CMS hospital &amp; clinic price
-          disclosures (anonymized by facility type) and international
-          benchmarks. Save your receipt or inspect the underlying dataset below.
+          Every figure below comes from {ALL_GAME_ROUNDS.length} verified CMS
+          disclosures across hospitals, surgery centers, and independent
+          practices (anonymized by facility type) plus international benchmarks.
+          Save your receipt or inspect the dataset below.
         </p>
       </div>
 
@@ -516,8 +518,8 @@ export function ReceiptSummary({
                 <strong className="font-semibold text-[#141413]">
                   Data Provenance:
                 </strong>{' '}
-                Real CMS Medicare Provider &amp; Hospital Price Transparency
-                filings (anonymized by facility type, incl.{' '}
+                Real CMS Medicare Provider, ASC/OPPS &amp; Hospital Price
+                Transparency filings (anonymized by facility type, incl.{' '}
                 <em>The New York Times Upshot</em> &amp;{' '}
                 <em>The Wall Street Journal</em> disclosures) and iFHP /
                 Peterson-KFF international benchmarks.
@@ -623,7 +625,7 @@ export function ReceiptSummary({
                   <span>Play 5 New Cases</span>
                 </span>
                 <span className="mt-0.5 text-[10px] text-[#5C5852]">
-                  Deals a fresh random set from the ~100-case archive
+                  Deals a fresh random set from {ALL_GAME_ROUNDS.length} verified disclosures
                 </span>
               </button>
             </div>
